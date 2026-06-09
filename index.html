@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maryam - A Celebration of a Beautiful Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --light: #f5f7fa;
+            --dark: #1a202c;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tregon, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            animation: slideDownNav 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideDownNav {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glowText 3s ease-in-out infinite;
+        }
+
+        @keyframes glowText {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.3)); }
+            50% { filter: drop-shadow(0 0 15px rgba(240, 147, 251, 0.6)); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #f093fb);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #f093fb;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: slideInLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: -2px;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px) rotateY(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateY(0);
+            }
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #fff, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: colorFlip 4s ease-in-out infinite;
+        }
+
+        @keyframes colorFlip {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3) saturate(1.2); }
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: slideInRight 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+            cursor: pointer;
+            animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 48px rgba(102, 126, 234, 0.5);
+            border-color: rgba(240, 147, 251, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* FLOATING ELEMENTS */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(240, 147, 251, 0.2));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .float1 { width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s; }
+        .float2 { width: 150px; height: 150px; top: 60%; right: 10%; animation-delay: 2s; }
+        .float3 { width: 80px; height: 80px; bottom: 20%; left: 30%; animation-delay: 4s; }
+
+        /* CARDS SECTION */
+        .qualities-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+            font-weight: 700;
+            animation: bounceIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            letter-spacing: -1px;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .quality-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: fadeInScale 0.8s ease-out forwards;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .quality-card:nth-child(1) { animation-delay: 0.1s; }
+        .quality-card:nth-child(2) { animation-delay: 0.2s; }
+        .quality-card:nth-child(3) { animation-delay: 0.3s; }
+        .quality-card:nth-child(4) { animation-delay: 0.4s; }
+        .quality-card:nth-child(5) { animation-delay: 0.5s; }
+        .quality-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .quality-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg) translateX(0); }
+            100% { transform: rotate(360deg) translateX(50px); }
+        }
+
+        .quality-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(240, 147, 251, 0.15));
+            border-color: rgba(240, 147, 251, 0.4);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .quality-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: iconFloat 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .quality-card:hover .quality-icon {
+            font-size: 3.5rem;
+            animation: spin 0.6s linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg) translateY(-15px); }
+            to { transform: rotate(360deg) translateY(-15px); }
+        }
+
+        .quality-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .quality-description {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 300;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* TESTIMONIALS SECTION */
+        .testimonials-section {
+            max-width: 1200px;
+            margin: 4rem auto 0;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: slideInFade 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInFade {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.3s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .testimonial-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(240, 147, 251, 0.12));
+        }
+
+        .testimonial-text {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .testimonial-author {
+            color: #f093fb;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* INTERACTIVE NAME DISPLAY */
+        .name-showcase {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(10px);
+            animation: expandIn 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes expandIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .name-showcase h2 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #667eea);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 4s ease infinite;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(240, 147, 251, 0.3);
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .name-showcase p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* INTERACTIVE BUTTONS */
+        .interactive-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(240, 147, 251, 0.5);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn:nth-child(1) { animation-delay: 0.1s; }
+        .btn:nth-child(2) { animation-delay: 0.2s; }
+        .btn:nth-child(3) { animation-delay: 0.3s; }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* MEANING SECTION */
+        .meaning-section {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(240, 147, 251, 0.08));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .meaning-section h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: slideInLeft 0.8s ease-out 0.6s both;
+        }
+
+        .meaning-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: center;
+            animation: slideInRight 0.8s ease-out 0.7s both;
+            font-weight: 300;
+        }
+
+        /* SCROLL ANIMATION TRIGGER */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hidden.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .quality-icon {
+                font-size: 2.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .name-showcase h2 {
+                font-size: 2.5rem;
+            }
+
+            .floating-element {
+                display: none;
+            }
+        }
+
+        /* COUNTER ANIMATION */
+        .counter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #f093fb;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PULSE EFFECT */
+        .pulse {
+            animation: pulsate 2s ease-in-out infinite;
+        }
+
+        @keyframes pulsate {
+            0%, 100% {
+                filter: drop-shadow(0 0 0 rgba(240, 147, 251, 0));
+            }
+            50% {
+                filter: drop-shadow(0 0 15px rgba(240, 147, 251, 0.6));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo pulse">✨ Maryam ✨</div>
+            <ul>
+                <li><a href="#qualities">Qualities</a></li>
+                <li><a href="#meaning">Meaning</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Floating Elements -->
+    <div class="floating-element float1"></div>
+    <div class="floating-element float2"></div>
+    <div class="floating-element float3"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Celebrate the Beauty of <span>Maryam</span></h1>
+            <p>A name that radiates elegance, grace, and timeless beauty</p>
+            <button class="cta-button" onclick="scrollToQualitities()">Discover the Magic ✨</button>
+        </div>
+    </section>
+
+    <!-- Qualities Section -->
+    <section id="qualities" class="qualities-section">
+        <h2 class="section-title">Beautiful Qualities of Maryam</h2>
+        <div class="cards-grid">
+            <div class="quality-card">
+                <div class="quality-icon">💎</div>
+                <h3 class="quality-title">Precious & Rare</h3>
+                <p class="quality-description">Like a precious gem, Maryam shines with unique brilliance and unmatched worth in the hearts of those who know her.</p>
+            </div>
+
+            <div class="quality-card">
+                <div class="quality-icon">🌟</div>
+                <h3 class="quality-title">Radiant Spirit</h3>
+                <p class="quality-description">Her presence illuminates any room, bringing warmth, joy, and inspiration to everyone around her with genuine kindness.</p>
+            </div>
+
+            <div class="quality-card">
+                <div class="quality-icon">💖</div>
+                <h3 class="quality-title">Pure Heart</h3>
+                <p class="quality-description">Maryam embodies compassion and sincerity, touching lives with a love that knows no boundaries or conditions.</p>
+            </div>
+
+            <div class="quality-card">
+                <div class="quality-icon">🦋</div>
+                <h3 class="quality-title">Graceful & Elegant</h3>
+                <p class="quality-description">With natural poise and refinement, Maryam carries herself with timeless elegance and admirable sophistication in all she does.</p>
+            </div>
+
+            <div class="quality-card">
+                <div class="quality-icon">🌸</div>
+                <h3 class="quality-title">Blooming Beauty</h3>
+                <p class="quality-description">Like a beautiful flower in full bloom, Maryam grows more magnificent each day, spreading happiness wherever she goes.</p>
+            </div>
+
+            <div class="quality-card">
+                <div class="quality-icon">🎵</div>
+                <h3 class="quality-title">Harmonious Soul</h3>
+                <p class="quality-description">Maryam brings balance and peace to the world, creating symphony in chaos and serenity in uncertainty with her wisdom.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Name Meaning Section -->
+    <section id="meaning" class="meaning-section">
+        <h3>The Meaning of Maryam</h3>
+        <p>The name Maryam is of ancient and beautiful origin, carrying profound meaning across cultures and generations. It represents "the star of the sea," symbolizing guidance, hope, and eternal light. Those who bear this name are believed to be blessed with strength, wisdom, and an unshakeable spirit. Maryam is a name that inspires respect, admiration, and deep affection—a name that transforms ordinary moments into something truly extraordinary and magical.</p>
+    </section>
+
+    <!-- Interactive Name Showcase -->
+    <section class="name-showcase">
+        <h2>MARYAM</h2>
+        <p>"A name that echoes with elegance and resonates with the heartbeats of those who hear it."</p>
+        <div class="interactive-buttons">
+            <button class="btn" onclick="shareMessage()">💌 Share Love</button>
+            <button class="btn" onclick="playMessage()">🎵 Listen to the Name</button>
+            <button class="btn" onclick="generateQuote()">✨ Get Inspiration</button>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <h2 class="section-title">What People Say About Maryam</h2>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Maryam is the definition of grace and kindness. Every moment with her is a blessing, and her name alone brings a smile to my face."</p>
+            <p class="testimonial-author">— A Close Friend</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"There's something magical about the name Maryam. It carries wisdom, beauty, and a strength that inspires everyone around her to be better."</p>
+            <p class="testimonial-author">— A Family Member</p>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text">"Maryam represents everything good in this world—authenticity, compassion, and an unyielding spirit. Truly one of a kind."</p>
+            <p class="testimonial-author">— Someone Who Cares</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>🌟 Created to celebrate the beautiful name Maryam 🌟</p>
+        <p>May your days be filled with joy, peace, and endless blessings</p>
+        <p>✨ Thank you for visiting ✨</p>
+    </footer>
+
+    <script>
+        // Smooth scroll to qualities
+        function scrollToQualitities() {
+            document.getElementById('qualities').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Share message functionality
+        function shareMessage() {
+            const message = `I just celebrated the beautiful name MARYAM! It represents grace, elegance, and timeless beauty. Check it out: 💖✨`;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Celebrate Maryam',
+                    text: message
+                });
+            } else {
+                alert(`💌 Message:\n\n${message}`);
+            }
+        }
+
+        // Play name with text-to-speech
+        function playMessage() {
+            const utterance = new SpeechSynthesisUtterance('Maryam');
+            utterance.rate = 0.8;
+            utterance.pitch = 1.2;
+            utterance.volume = 1;
+            window.speechSynthesis.speak(utterance);
+            
+            setTimeout(() => {
+                const message = new SpeechSynthesisUtterance('A name that shines with elegance and grace');
+                message.rate = 0.9;
+                window.speechSynthesis.speak(message);
+            }, 2500);
+        }
+
+        // Generate inspirational quote
+        function generateQuote() {
+            const quotes = [
+                "✨ Maryam: Where elegance meets eternity",
+                "💖 Every letter of Maryam spells beauty and grace",
+                "🌟 Maryam is a masterpiece written by destiny",
+                "💎 Precious, rare, and absolutely magnificent",
+                "🦋 Transformation, growth, and timeless beauty",
+                "🌸 Blooming with kindness and radiating love",
+                "🎵 A melody that touches the soul",
+                "✨ Light that guides through darkness"
+            ];
+            
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            alert(randomQuote);
+        }
+
+        // Scroll animation trigger
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all quality cards
+        document.querySelectorAll('.quality-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add interactivity to navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Enhanced button hover effects
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('.floating-element').forEach((el, index) => {
+                el.style.transform = `translateY(${scrollY * 0.5 + (index * 20)}px) translateX(${Math.sin(scrollY * 0.01) * 20}px)`;
+            });
+        });
+
+        // Add shine effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            document.querySelectorAll('.quality-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                    const shine = card.querySelector('::before');
+                }
+            });
+        });
+
+        // Load animations on page load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+
+        // Add scroll-based parallax to sections
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', function() {
+            sections.forEach(section => {
+                const scrollPosition = window.scrollY;
+                const sectionOffset = section.offsetTop;
+                const distance = scrollPosition - sectionOffset;
+                
+                if (distance > -window.innerHeight && distance < window.innerHeight) {
+                    section.style.opacity = Math.max(0.3, 1 - Math.abs(distance) / window.innerHeight);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
